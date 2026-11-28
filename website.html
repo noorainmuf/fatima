@@ -1,0 +1,1706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovelNest | Online Novel Library</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --bg:#f8f7f5;
+    --card:#ffffff;
+    --text:#24212a;
+    --muted:#777480;
+    --primary:#7c4dff;
+    --primary2:#a18aff;
+    --border:#ebe7ef;
+    --nav:#ffffff;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:0.3s;
+}
+
+body.dark{
+    --bg:#15131c;
+    --card:#211e2a;
+    --text:#f5f0ff;
+    --muted:#b4acbf;
+    --border:#373141;
+    --nav:#211e2a;
+}
+
+button,input{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+}
+
+/* NAVBAR */
+
+.navbar{
+    height:78px;
+    background:var(--nav);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7%;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:700;
+    font-family:'Playfair Display',serif;
+    color:var(--primary);
+}
+
+.logo span{
+    color:var(--text);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--muted);
+    font-size:14px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.nav-right{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.theme-btn{
+    background:var(--bg);
+    color:var(--text);
+    padding:10px 13px;
+    border-radius:12px;
+    font-size:18px;
+}
+
+.login-btn{
+    background:var(--primary);
+    color:white;
+    padding:11px 20px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.menu-btn{
+    display:none;
+    background:transparent;
+    color:var(--text);
+    font-size:24px;
+}
+
+/* HERO */
+
+.hero{
+    padding:65px 7% 55px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:45px;
+    background:linear-gradient(120deg,#f0eaff,#fff5fa,#f5f0ff);
+    min-height:450px;
+}
+
+body.dark .hero{
+    background:linear-gradient(120deg,#262034,#302239,#221d31);
+}
+
+.hero-content{
+    flex:1;
+}
+
+.hero-tag{
+    display:inline-block;
+    background:#e8ddff;
+    color:#7545d8;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:53px;
+    line-height:1.2;
+    font-family:'Playfair Display',serif;
+    max-width:620px;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    color:#777080;
+    font-size:16px;
+    line-height:1.8;
+    max-width:520px;
+    margin-bottom:27px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.primary-btn{
+    background:var(--primary);
+    color:white;
+    padding:14px 24px;
+    border-radius:10px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.primary-btn:hover{
+    background:#6534eb;
+    transform:translateY(-2px);
+}
+
+.secondary-btn{
+    background:white;
+    color:#6c44db;
+    border:1px solid #ddd1ff;
+    padding:14px 24px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.hero-image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:100%;
+    max-width:470px;
+    height:350px;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 25px 55px #6c44db25;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    padding:30px 7%;
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+}
+
+.stat{
+    text-align:center;
+    border-right:1px solid var(--border);
+}
+
+.stat:last-child{
+    border-right:none;
+}
+
+.stat h2{
+    color:var(--primary);
+    font-size:27px;
+    margin-bottom:5px;
+}
+
+.stat p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* GENERAL SECTIONS */
+
+.section{
+    padding:65px 7%;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:28px;
+    gap:15px;
+}
+
+.section-title{
+    font-family:'Playfair Display',serif;
+    font-size:33px;
+    margin-bottom:8px;
+}
+
+.section-subtitle{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.view-all{
+    background:transparent;
+    color:var(--primary);
+    font-weight:600;
+    text-decoration:none;
+}
+
+/* CATEGORY */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:16px;
+}
+
+.category{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px 12px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.category:hover{
+    transform:translateY(-5px);
+    border-color:var(--primary);
+    box-shadow:0 10px 25px #7c4dff12;
+}
+
+.category .emoji{
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.category h3{
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+.category p{
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* NOVELS */
+
+.books-section{
+    background:var(--bg);
+}
+
+.filters{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.filter-btn{
+    background:var(--card);
+    color:var(--muted);
+    border:1px solid var(--border);
+    padding:10px 18px;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+    background:var(--primary);
+    color:white;
+    border-color:var(--primary);
+}
+
+.book-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.book-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:17px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.book-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 12px 30px #0000000d;
+}
+
+.book-cover{
+    height:280px;
+    position:relative;
+    overflow:hidden;
+    background:#eae4f3;
+}
+
+.book-cover img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.book-card:hover .book-cover img{
+    transform:scale(1.04);
+}
+
+.book-badge{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:#ffffffeb;
+    color:#6c44db;
+    font-size:11px;
+    font-weight:700;
+    padding:6px 10px;
+    border-radius:20px;
+}
+
+.favorite{
+    position:absolute;
+    top:12px;
+    right:12px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#ffffffeb;
+    color:#777;
+    font-size:18px;
+}
+
+.favorite.liked{
+    color:#e54875;
+}
+
+.book-info{
+    padding:17px;
+}
+
+.book-info h3{
+    font-family:'Playfair Display',serif;
+    font-size:18px;
+    margin-bottom:6px;
+}
+
+.author{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+.book-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:13px;
+}
+
+.rating{
+    color:#f2a900;
+    font-size:13px;
+}
+
+.genre-label{
+    font-size:11px;
+    background:var(--bg);
+    padding:5px 9px;
+    border-radius:20px;
+    color:var(--muted);
+}
+
+.book-actions{
+    display:flex;
+    gap:8px;
+}
+
+.read-btn{
+    background:var(--primary);
+    color:white;
+    padding:10px;
+    flex:1;
+    border-radius:8px;
+    font-weight:600;
+    font-size:13px;
+}
+
+.details-btn{
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:10px 13px;
+    border-radius:8px;
+}
+
+/* SEARCH */
+
+.search-wrapper{
+    display:flex;
+    align-items:center;
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:12px 16px;
+    border-radius:12px;
+    width:330px;
+    gap:10px;
+}
+
+.search-wrapper input{
+    border:none;
+    outline:none;
+    background:transparent;
+    color:var(--text);
+    width:100%;
+    font-size:14px;
+}
+
+.search-icon{
+    font-size:18px;
+}
+
+/* FEATURE */
+
+.feature{
+    padding:60px 7%;
+}
+
+.feature-box{
+    background:linear-gradient(120deg,#7950ed,#9a6bff,#bd8bfa);
+    border-radius:25px;
+    padding:45px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:30px;
+    color:white;
+}
+
+.feature-box h2{
+    font-family:'Playfair Display',serif;
+    font-size:36px;
+    margin-bottom:15px;
+}
+
+.feature-box p{
+    color:#eee5ff;
+    max-width:550px;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.feature-box button{
+    background:white;
+    color:#7848e8;
+    padding:13px 22px;
+    border-radius:9px;
+    font-weight:700;
+}
+
+.feature-emoji{
+    font-size:115px;
+}
+
+/* QUOTE */
+
+.quote-section{
+    text-align:center;
+    padding:55px 7%;
+}
+
+.quote-section h2{
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+    max-width:750px;
+    margin:0 auto 15px;
+}
+
+.quote-section p{
+    color:var(--muted);
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+    padding:20px 7% 70px;
+}
+
+.newsletter-box{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:45px 25px;
+    text-align:center;
+}
+
+.newsletter-box h2{
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.newsletter-box p{
+    color:var(--muted);
+    margin-bottom:22px;
+}
+
+.newsletter-form{
+    display:flex;
+    max-width:470px;
+    margin:auto;
+    gap:10px;
+}
+
+.newsletter-form input{
+    flex:1;
+    min-width:0;
+    border:1px solid var(--border);
+    background:var(--bg);
+    padding:14px;
+    border-radius:10px;
+    outline:none;
+    color:var(--text);
+}
+
+.newsletter-form button{
+    background:var(--primary);
+    color:white;
+    padding:14px 20px;
+    border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#211c2d;
+    color:white;
+    padding:50px 7% 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:35px;
+    margin-bottom:35px;
+}
+
+.footer-logo{
+    color:#b59aff;
+    font-family:'Playfair Display',serif;
+    font-size:26px;
+    margin-bottom:15px;
+}
+
+.footer-about{
+    color:#aaa1b8;
+    line-height:1.8;
+    font-size:14px;
+    max-width:350px;
+}
+
+.footer-column h3{
+    margin-bottom:17px;
+    font-size:16px;
+}
+
+.footer-column a{
+    display:block;
+    color:#aaa1b8;
+    text-decoration:none;
+    margin-bottom:12px;
+    font-size:14px;
+}
+
+.footer-column a:hover{
+    color:white;
+}
+
+.footer-bottom{
+    border-top:1px solid #3b3449;
+    padding-top:20px;
+    display:flex;
+    justify-content:space-between;
+    color:#aaa1b8;
+    font-size:13px;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#000000a6;
+    z-index:999;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-content{
+    background:var(--card);
+    color:var(--text);
+    max-width:720px;
+    width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:20px;
+    padding:30px;
+    position:relative;
+}
+
+.close-modal{
+    position:absolute;
+    right:20px;
+    top:15px;
+    font-size:28px;
+    background:transparent;
+    color:var(--text);
+}
+
+.modal-book{
+    display:flex;
+    gap:25px;
+    margin-top:15px;
+}
+
+.modal-book img{
+    width:190px;
+    height:270px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.modal-book-info h2{
+    font-family:'Playfair Display',serif;
+    font-size:27px;
+    margin-bottom:10px;
+}
+
+.modal-book-info p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.modal-book-info .primary-btn{
+    margin-top:10px;
+}
+
+.reader-content{
+    display:none;
+    margin-top:25px;
+    border-top:1px solid var(--border);
+    padding-top:20px;
+}
+
+.reader-content h3{
+    font-family:'Playfair Display',serif;
+    margin-bottom:15px;
+}
+
+.reader-content p{
+    line-height:2;
+    color:var(--muted);
+    margin-bottom:15px;
+}
+
+.reader-content button{
+    margin-bottom:20px;
+}
+
+/* EMPTY */
+
+.empty-message{
+    grid-column:1/-1;
+    text-align:center;
+    padding:50px;
+    color:var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+    .book-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .categories{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+}
+
+@media(max-width:750px){
+    .navbar{
+        padding:0 5%;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:78px;
+        left:0;
+        width:100%;
+        background:var(--nav);
+        padding:25px;
+        flex-direction:column;
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.open{
+        display:flex;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .login-btn{
+        display:none;
+    }
+
+    .hero{
+        flex-direction:column;
+        padding:45px 5%;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero-image img{
+        height:280px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+        gap:25px;
+    }
+
+    .stat:nth-child(2){
+        border-right:none;
+    }
+
+    .book-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:15px;
+    }
+
+    .book-cover{
+        height:230px;
+    }
+
+    .section{
+        padding:45px 5%;
+    }
+
+    .section-title{
+        font-size:27px;
+    }
+
+    .section-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .search-wrapper{
+        width:100%;
+    }
+
+    .feature-box{
+        flex-direction:column;
+        padding:30px;
+    }
+
+    .feature-box h2{
+        font-size:28px;
+    }
+
+    .feature-emoji{
+        font-size:75px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .modal-book{
+        flex-direction:column;
+    }
+
+    .modal-book img{
+        width:150px;
+        height:220px;
+    }
+}
+
+@media(max-width:420px){
+    .book-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .book-cover{
+        height:190px;
+    }
+
+    .book-info{
+        padding:12px;
+    }
+
+    .book-info h3{
+        font-size:15px;
+    }
+
+    .book-actions{
+        flex-direction:column;
+    }
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .newsletter-form{
+        flex-direction:column;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">Novel<span>Nest.</span></div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#novels">Explore Novels</a>
+        <a href="#favorites">Favorites</a>
+        <a href="#about">About</a>
+    </div>
+
+    <div class="nav-right">
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+        <button class="login-btn" onclick="alert('Welcome to NovelNest!')">Join Us</button>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">📚 Your Digital Reading World</span>
+
+        <h1>Escape Into The World Of <span>Stories.</span></h1>
+
+        <p>
+            Discover beautiful stories, explore fascinating characters,
+            and find your next favorite novel. Your reading journey
+            begins right here.
+        </p>
+
+        <div class="hero-buttons">
+            <button class="primary-btn" onclick="document.getElementById('novels').scrollIntoView()">
+                Explore Novels →
+            </button>
+
+            <button class="secondary-btn" onclick="document.getElementById('categories').scrollIntoView()">
+                Browse Categories
+            </button>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=85"
+             alt="Beautiful books and reading space">
+    </div>
+
+</section>
+
+<!-- STATS -->
+<section class="stats">
+
+    <div class="stat">
+        <h2>1,250+</h2>
+        <p>Books & Stories</p>
+    </div>
+
+    <div class="stat">
+        <h2>25+</h2>
+        <p>Genres</p>
+    </div>
+
+    <div class="stat">
+        <h2>8,500+</h2>
+        <p>Readers</p>
+    </div>
+
+    <div class="stat">
+        <h2>100%</h2>
+        <p>Reading Love</p>
+    </div>
+
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">Browse Categories</h2>
+            <p class="section-subtitle">Find stories according to your mood.</p>
+        </div>
+    </div>
+
+    <div class="categories">
+
+        <div class="category" onclick="filterBooks('Romance')">
+            <div class="emoji">💗</div>
+            <h3>Romance</h3>
+            <p>Love & emotions</p>
+        </div>
+
+        <div class="category" onclick="filterBooks('Mystery')">
+            <div class="emoji">🔎</div>
+            <h3>Mystery</h3>
+            <p>Secrets & clues</p>
+        </div>
+
+        <div class="category" onclick="filterBooks('Fantasy')">
+            <div class="emoji">🧙</div>
+            <h3>Fantasy</h3>
+            <p>Magic & wonder</p>
+        </div>
+
+        <div class="category" onclick="filterBooks('Horror')">
+            <div class="emoji">🌙</div>
+            <h3>Horror</h3>
+            <p>Dark stories</p>
+        </div>
+
+        <div class="category" onclick="filterBooks('Fiction')">
+            <div class="emoji">📖</div>
+            <h3>Fiction</h3>
+            <p>Imaginary worlds</p>
+        </div>
+
+        <div class="category" onclick="filterBooks('Adventure')">
+            <div class="emoji">🌍</div>
+            <h3>Adventure</h3>
+            <p>Journey & discovery</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TRENDING NOVELS -->
+<section class="section books-section" id="novels">
+
+    <div class="section-header">
+
+        <div>
+            <h2 class="section-title">Explore Our Library</h2>
+            <p class="section-subtitle">Handpicked stories for every book lover.</p>
+        </div>
+
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search novels or authors...">
+        </div>
+
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterBooks('All',this)">All Books</button>
+        <button class="filter-btn" onclick="filterBooks('Romance',this)">Romance</button>
+        <button class="filter-btn" onclick="filterBooks('Mystery',this)">Mystery</button>
+        <button class="filter-btn" onclick="filterBooks('Fantasy',this)">Fantasy</button>
+        <button class="filter-btn" onclick="filterBooks('Horror',this)">Horror</button>
+        <button class="filter-btn" onclick="filterBooks('Fiction',this)">Fiction</button>
+        <button class="filter-btn" onclick="filterBooks('Adventure',this)">Adventure</button>
+        <button class="filter-btn" onclick="filterBooks('Urdu',this)">Urdu</button>
+    </div>
+
+    <div class="book-grid" id="bookGrid"></div>
+
+</section>
+
+<!-- FEATURE SECTION -->
+<section class="feature" id="about">
+
+    <div class="feature-box">
+
+        <div>
+            <h2>A Book Is A Dream<br>That You Hold In Your Hands.</h2>
+
+            <p>
+                Books open doors to new worlds. Whether you want to relax,
+                learn something new, experience adventures or explore emotions,
+                there is always a story waiting for you.
+            </p>
+
+            <button onclick="document.getElementById('novels').scrollIntoView()">
+                Start Reading Today →
+            </button>
+        </div>
+
+        <div class="feature-emoji">📚✨</div>
+
+    </div>
+
+</section>
+
+<!-- FAVORITES -->
+<section class="section" id="favorites">
+
+    <div class="section-header">
+        <div>
+            <h2 class="section-title">Your Favorite Books ❤️</h2>
+            <p class="section-subtitle">The stories you love the most.</p>
+        </div>
+    </div>
+
+    <div class="book-grid" id="favoriteGrid">
+        <p class="empty-message">Click the ❤️ button on any novel to add it here.</p>
+    </div>
+
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+
+    <h2>"Reading gives us someplace to go when we have to stay where we are."</h2>
+
+    <p>— Mason Cooley</p>
+
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+
+    <div class="newsletter-box">
+
+        <h2>Stay In The Story ✨</h2>
+
+        <p>Subscribe to our reading community for new stories and updates.</p>
+
+        <div class="newsletter-form">
+            <input type="email" id="emailInput" placeholder="Enter your email address">
+            <button onclick="subscribe()">Subscribe</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+            <div class="footer-logo">NovelNest.</div>
+            <p class="footer-about">
+                A cozy digital library for readers, dreamers and story lovers.
+                Discover your next adventure, one page at a time.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#novels">Explore Novels</a>
+            <a href="#favorites">Favorites</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Categories</h3>
+            <a href="#novels" onclick="filterBooks('Romance')">Romance</a>
+            <a href="#novels" onclick="filterBooks('Mystery')">Mystery</a>
+            <a href="#novels" onclick="filterBooks('Fantasy')">Fantasy</a>
+            <a href="#novels" onclick="filterBooks('Urdu')">Urdu</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="#novels">Popular Books</a>
+            <a href="#novels">New Stories</a>
+            <a href="#favorites">My Favorites</a>
+            <a href="#about">About Us</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 NovelNest. All rights reserved.</p>
+        <p>Made with 💜 for book lovers.</p>
+    </div>
+
+</footer>
+
+<!-- NOVEL DETAILS MODAL -->
+<div class="modal" id="bookModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal()">×</button>
+
+        <div class="modal-book">
+
+            <img id="modalImage" src="" alt="Novel cover">
+
+            <div class="modal-book-info">
+
+                <h2 id="modalTitle">Novel Name</h2>
+                <p id="modalAuthor">Author Name</p>
+                <p id="modalGenre">Genre</p>
+                <p id="modalDescription">Description</p>
+
+                <button class="primary-btn" onclick="showReader()">
+                    📖 Read Preview
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="reader-content" id="readerContent">
+
+            <h3 id="readerHeading">Reading Preview</h3>
+
+            <p id="readerText">
+                Welcome to your reading experience. This is a sample preview
+                area for your novel library website.
+            </p>
+
+            <button class="primary-btn" onclick="downloadPreview()">
+                ⬇ Download Preview
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// NOVEL DATA
+
+const novels = [
+
+{
+id:1,
+title:"The Silent Patient",
+author:"Alex Michaelides",
+genre:"Mystery",
+rating:"★★★★★",
+badge:"Popular",
+description:"A gripping psychological mystery about a woman who refuses to speak and the therapist determined to uncover her story.",
+image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:2,
+title:"Pride & Prejudice",
+author:"Jane Austen",
+genre:"Romance",
+rating:"★★★★★",
+badge:"Classic",
+description:"A classic tale of love, misunderstandings, family and personal growth.",
+image:"https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:3,
+title:"The Midnight Library",
+author:"Matt Haig",
+genre:"Fiction",
+rating:"★★★★☆",
+badge:"Trending",
+description:"A magical library exists between life and death, offering endless possibilities and different paths.",
+image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:4,
+title:"The Lost Kingdom",
+author:"Emily Carter",
+genre:"Fantasy",
+rating:"★★★★★",
+badge:"New",
+description:"A fantasy adventure filled with mysterious kingdoms, ancient secrets and magical discoveries.",
+image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:5,
+title:"Whispers in the Dark",
+author:"Sarah Mitchell",
+genre:"Horror",
+rating:"★★★★☆",
+badge:"Popular",
+description:"A mysterious old house hides secrets that slowly unfold as a family discovers its history.",
+image:"https://images.unsplash.com/photo-1518709594023-6eab9bab7b23?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:6,
+title:"The Secret Garden",
+author:"Frances Hodgson Burnett",
+genre:"Adventure",
+rating:"★★★★★",
+badge:"Classic",
+description:"A forgotten garden becomes a place of discovery, friendship, nature and transformation.",
+image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:7,
+title:"Love in Paris",
+author:"Olivia Bennett",
+genre:"Romance",
+rating:"★★★★☆",
+badge:"Romance",
+description:"A charming story about finding friendship, love and unexpected opportunities in a beautiful city.",
+image:"https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:8,
+title:"The Hidden Clue",
+author:"James Anderson",
+genre:"Mystery",
+rating:"★★★★★",
+badge:"Mystery",
+description:"A curious young detective follows a series of clues to solve a fascinating mystery.",
+image:"https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:9,
+title:"Dream Beyond Stars",
+author:"Sophia Williams",
+genre:"Fiction",
+rating:"★★★★☆",
+badge:"Featured",
+description:"An imaginative story about dreams, the universe, friendship and discovering your own path.",
+image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:10,
+title:"The Enchanted Forest",
+author:"Daniel Rivers",
+genre:"Fantasy",
+rating:"★★★★★",
+badge:"Fantasy",
+description:"Explore a magical forest where every path holds a secret and every creature has a story.",
+image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:11,
+title:"Journey to Unknown",
+author:"Michael Stone",
+genre:"Adventure",
+rating:"★★★★☆",
+badge:"Adventure",
+description:"A journey across unknown lands filled with discoveries, challenges and memorable experiences.",
+image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80"
+},
+
+{
+id:12,
+title:"Urdu Adab Collection",
+author:"Urdu Literature",
+genre:"Urdu",
+rating:"★★★★★",
+badge:"Urdu",
+description:"Explore the beauty of Urdu literature, poetry, storytelling and timeless writing.",
+image:"https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&w=600&q=80"
+}
+
+];
+
+// STATE
+
+let currentFilter = "All";
+let currentNovel = null;
+let favorites = [];
+
+// DISPLAY BOOKS
+
+function displayBooks(bookList, containerId){
+
+    const container = document.getElementById(containerId);
+
+    container.innerHTML = "";
+
+    if(bookList.length === 0){
+        container.innerHTML = `
+            <div class="empty-message">
+                <h3>No novels found 😔</h3>
+                <p>Try searching for another book.</p>
+            </div>
+        `;
+        return;
+    }
+
+    bookList.forEach(book => {
+
+        const isFavorite = favorites.includes(book.id);
+
+        container.innerHTML += `
+
+        <div class="book-card">
+
+            <div class="book-cover">
+
+                <img src="${book.image}" alt="${book.title}" loading="lazy">
+
+                <span class="book-badge">${book.badge}</span>
+
+                <button class="favorite ${isFavorite ? 'liked' : ''}"
+                    onclick="toggleFavorite(${book.id})">
+                    ${isFavorite ? '♥' : '♡'}
+                </button>
+
+            </div>
+
+            <div class="book-info">
+
+                <h3>${book.title}</h3>
+
+                <p class="author">By ${book.author}</p>
+
+                <div class="book-meta">
+
+                    <span class="rating">${book.rating}</span>
+
+                    <span class="genre-label">${book.genre}</span>
+
+                </div>
+
+                <div class="book-actions">
+
+                    <button class="read-btn" onclick="openBook(${book.id})">
+                        Read Now
+                    </button>
+
+                    <button class="details-btn" onclick="openBook(${book.id})">
+                        Details
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+    });
+}
+
+// FILTER
+
+function filterBooks(category, button){
+
+    currentFilter = category;
+
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    let filtered = novels;
+
+    if(category !== "All"){
+        filtered = filtered.filter(book =>
+            book.genre.toLowerCase() === category.toLowerCase()
+        );
+    }
+
+    filtered = filtered.filter(book =>
+        book.title.toLowerCase().includes(search) ||
+        book.author.toLowerCase().includes(search) ||
+        book.genre.toLowerCase().includes(search)
+    );
+
+    displayBooks(filtered,"bookGrid");
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    if(button){
+        button.classList.add("active");
+    }else{
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            if(btn.textContent.trim() === category){
+                btn.classList.add("active");
+            }
+        });
+    }
+}
+
+// SEARCH
+
+document.getElementById("searchInput").addEventListener("input",function(){
+
+    filterBooks(currentFilter);
+
+});
+
+// FAVORITES
+
+function toggleFavorite(id){
+
+    if(favorites.includes(id)){
+        favorites = favorites.filter(fav => fav !== id);
+    }else{
+        favorites.push(id);
+    }
+
+    displayBooks(getFilteredBooks(),"bookGrid");
+    displayFavorites();
+}
+
+function getFilteredBooks(){
+
+    let filtered = novels;
+
+    if(currentFilter !== "All"){
+        filtered = filtered.filter(book => book.genre === currentFilter);
+    }
+
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    filtered = filtered.filter(book =>
+        book.title.toLowerCase().includes(search) ||
+        book.author.toLowerCase().includes(search) ||
+        book.genre.toLowerCase().includes(search)
+    );
+
+    return filtered;
+}
+
+function displayFavorites(){
+
+    const favBooks = novels.filter(book => favorites.includes(book.id));
+
+    displayBooks(favBooks,"favoriteGrid");
+
+}
+
+// OPEN DETAILS
+
+function openBook(id){
+
+    currentNovel = novels.find(book => book.id === id);
+
+    document.getElementById("modalImage").src = currentNovel.image;
+    document.getElementById("modalTitle").textContent = currentNovel.title;
+    document.getElementById("modalAuthor").textContent = "Author: " + currentNovel.author;
+    document.getElementById("modalGenre").textContent = "Category: " + currentNovel.genre;
+    document.getElementById("modalDescription").textContent = currentNovel.description;
+
+    document.getElementById("readerContent").style.display = "none";
+
+    document.getElementById("bookModal").classList.add("show");
+
+}
+
+// CLOSE MODAL
+
+function closeModal(){
+    document.getElementById("bookModal").classList.remove("show");
+}
+
+document.getElementById("bookModal").addEventListener("click",function(e){
+
+    if(e.target === this){
+        closeModal();
+    }
+
+});
+
+// READING PREVIEW
+
+function showReader(){
+
+    const reader = document.getElementById("readerContent");
+
+    reader.style.display = "block";
+
+    document.getElementById("readerHeading").textContent =
+        currentNovel.title + " — Reading Preview";
+
+    document.getElementById("readerText").textContent =
+        currentNovel.description +
+        " This is a sample reading area for the NovelNest library. " +
+        "The full book text or authorized PDF can be added by the website owner. " +
+        "Enjoy exploring stories and discovering new worlds through reading.";
+
+    reader.scrollIntoView({behavior:"smooth",block:"nearest"});
+
+}
+
+// DOWNLOAD PREVIEW AS PDF VIA PRINT
+
+function downloadPreview(){
+
+    if(!currentNovel) return;
+
+    const printWindow = window.open("","_blank");
+
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>${currentNovel.title} - Reading Preview</title>
+            <style>
+                body{
+                    font-family:Georgia,serif;
+                    max-width:700px;
+                    margin:60px auto;
+                    padding:30px;
+                    line-height:2;
+                    color:#333;
+                }
+                h1{color:#6540c8;}
+                h3{color:#888;}
+            </style>
+        </head>
+        <body>
+            <h1>${currentNovel.title}</h1>
+            <h3>By ${currentNovel.author}</h3>
+            <hr>
+            <h2>Reading Preview</h2>
+            <p>${currentNovel.description}</p>
+            <p>This is a sample preview from NovelNest Library.</p>
+            <p>Discover more stories, explore different genres, and enjoy reading.</p>
+            <br>
+            <p>NovelNest — Your Digital Reading World</p>
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+
+    printWindow.onload = function(){
+        printWindow.print();
+    };
+
+}
+
+// DARK MODE
+
+function toggleTheme(){
+
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    document.getElementById("themeBtn").textContent =
+        dark ? "☀️" : "🌙";
+
+}
+
+// MOBILE MENU
+
+function toggleMenu(){
+
+    document.getElementById("navLinks").classList.toggle("open");
+
+}
+
+// NEWSLETTER
+
+function subscribe(){
+
+    const email = document.getElementById("emailInput").value;
+
+    if(email.trim() === ""){
+        alert("Please enter your email address.");
+        return;
+    }
+
+    if(!email.includes("@") || !email.includes(".")){
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    alert("Thank you for subscribing to NovelNest! 💜");
+
+    document.getElementById("emailInput").value = "";
+
+}
+
+// INITIALIZE
+
+displayBooks(novels,"bookGrid");
+displayFavorites();
+
+</script>
+
+</body>
+</html>
